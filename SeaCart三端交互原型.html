@@ -1,0 +1,1052 @@
+<style>
+  :root{
+    --bg: oklch(97.2% 0.012 72);
+    --surface: oklch(99.2% 0.005 72);
+    --surface-2: oklch(95.8% 0.014 72);
+    --ink: oklch(26% 0.025 55);
+    --ink-2: oklch(45% 0.02 58);
+    --ink-3: oklch(62% 0.018 60);
+    --line: oklch(91% 0.016 70);
+    --primary: oklch(64% 0.21 40);
+    --primary-deep: oklch(52% 0.2 38);
+    --primary-soft: oklch(93% 0.04 45);
+    --accent: oklch(62% 0.11 195);
+    --accent-soft: oklch(93% 0.03 195);
+    --gold: oklch(78% 0.13 85);
+    --danger: oklch(58% 0.19 27);
+    --ok: oklch(52% 0.14 150);
+    --radius-lg: 20px; --radius-md: 13px; --radius-sm: 9px;
+    --shadow-soft: 0 1px 2px oklch(30% 0.02 55/0.06), 0 12px 32px -12px oklch(30% 0.02 55/0.14);
+    --font-disp:'Outfit','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+    --font-body:'Instrument Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font-body);background:transparent;color:var(--ink);-webkit-font-smoothing:antialiased;padding:4px;font-size:14px}
+
+  /* ===== Shell ===== */
+  .shell{max-width:1280px;margin:0 auto}
+  .switch{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px;width:max-content}
+  .sw-btn{padding:9px 22px;border-radius:999px;font-size:13px;font-weight:650;color:var(--ink-2);cursor:pointer;border:none;background:transparent;transition:all .2s;font-family:var(--font-body)}
+  .sw-btn.on{background:var(--primary);color:#fff;box-shadow:0 6px 16px -6px oklch(64% 0.21 40/.5)}
+  .view{display:none}
+  .view.on{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== Common ===== */
+  .app-grid{display:grid;grid-template-columns:196px 1fr;gap:14px;min-height:600px}
+  .side{background:linear-gradient(170deg,oklch(99% 0.006 72),oklch(96.2% 0.016 66));border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+  .brand{display:flex;align-items:center;gap:9px;padding:4px 8px 14px}
+  .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary),oklch(70% 0.2 30));display:grid;place-items:center;color:#fff;font-family:var(--font-disp);font-weight:800;font-size:17px;box-shadow:0 6px 16px -6px oklch(64% 0.21 40/.55)}
+  .brand-name{font-family:var(--font-disp);font-weight:750;font-size:15px;letter-spacing:-.2px}
+  .brand-sub{font-size:10px;color:var(--ink-3);letter-spacing:.3px}
+  .nav-label{font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-3);padding:11px 9px 4px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:560;color:var(--ink-2);cursor:pointer;transition:all .2s;border:1px solid transparent;user-select:none}
+  .nav-item:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-item.on{background:var(--primary-soft);color:var(--primary-deep);border-color:oklch(88% 0.06 45);font-weight:650}
+  .nav-ico{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:11px}
+  .nav-item.on .nav-ico{background:var(--primary);color:#fff}
+  .nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:9px;font-weight:750;border-radius:99px;padding:1px 6px}
+  .main{display:flex;flex-direction:column;gap:13px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px}
+  .greet h1{font-family:var(--font-disp);font-size:clamp(20px,2.6vw,26px);font-weight:760;letter-spacing:-.5px;line-height:1.1}
+  .greet p{font-size:12px;color:var(--ink-2);margin-top:4px}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .search{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--ink-3);min-width:170px}
+  .icon-btn{width:34px;height:34px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;font-size:13px;transition:all .2s}
+  .icon-btn:hover{background:var(--surface-2)}
+  .dot{position:relative}
+  .dot::after{content:'';position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--danger);border:1.5px solid #fff}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),oklch(55% 0.12 210));display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:var(--shadow-soft)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .panel-head h3{font-family:var(--font-disp);font-size:14.5px;font-weight:700;letter-spacing:-.2px}
+  .link{font-size:11.5px;color:var(--primary-deep);font-weight:650;cursor:pointer}
+  .link:hover{text-decoration:underline}
+  .btn{padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:var(--font-body);display:inline-flex;align-items:center;gap:6px}
+  .btn.pri{background:var(--primary);color:#fff}
+  .btn.pri:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px oklch(64% 0.21 40/.6)}
+  .btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+  .btn.ghost:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .btn.danger{background:oklch(94% 0.05 27);color:var(--danger)}
+  .btn.sm{padding:6px 13px;font-size:11.5px}
+  .pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block}
+  .pill.pri{background:var(--primary-soft);color:var(--primary-deep)}
+  .pill.acc{background:var(--accent-soft);color:oklch(45% 0.09 195)}
+  .pill.ok{background:oklch(93% 0.04 150);color:var(--ok)}
+  .pill.warn{background:oklch(94% 0.06 85);color:oklch(55% 0.11 80)}
+  .pill.gray{background:var(--surface-2);color:var(--ink-3)}
+  .pill.danger{background:oklch(94% 0.05 27);color:var(--danger)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px 15px 12px;position:relative;overflow:hidden;transition:all .25s}
+  .metric:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+  .metric::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mbar,var(--primary))}
+  .metric .k{font-size:10px;font-weight:650;color:var(--ink-3);letter-spacing:.5px;text-transform:uppercase}
+  .metric .v{font-family:var(--font-disp);font-size:clamp(18px,2vw,24px);font-weight:760;letter-spacing:-.4px;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+  .metric .d{font-size:10.5px;font-weight:650;display:flex;align-items:center;gap:4px}
+  .up{color:var(--ok)}
+  .down{color:var(--danger)}
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:13px}
+  .row-list{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:var(--radius-sm);transition:background .18s}
+  .row-list:hover{background:var(--surface-2)}
+  .row-list+.row-list{border-top:1px dashed var(--line)}
+  .form-label{font-size:12px;font-weight:650;color:var(--ink-2);display:block;margin-bottom:6px}
+  .input{width:100%;padding:9px 13px;border-radius:var(--radius-sm);border:1px solid var(--line);font-size:12.5px;background:var(--surface);color:var(--ink);font-family:var(--font-body);transition:border .2s}
+  .input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px oklch(64% 0.21 40/.12)}
+  .field{margin-bottom:13px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:10px 22px;border-radius:999px;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;box-shadow:var(--shadow-soft)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:fixed;inset:0;background:oklch(20% 0.02 55/.45);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;backdrop-filter:blur(3px)}
+  .modal.show{display:flex}
+  .modal-box{background:var(--surface);border-radius:var(--radius-lg);padding:24px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:var(--shadow-soft)}
+  .modal-box h3{font-family:var(--font-disp);font-size:16px;font-weight:720;margin-bottom:15px}
+  .tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .switch-row:last-child{border-bottom:none}
+  .switch-row b{font-size:12.5px;font-weight:620}
+  .switch-row span{font-size:11px;color:var(--ink-3)}
+  .tgl{width:40px;height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);position:relative;cursor:pointer;transition:all .2s;flex:none}
+  .tgl::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:all .2s;box-shadow:0 1px 3px oklch(30% 0.02 55/.3)}
+  .tgl.on{background:var(--primary);border-color:var(--primary)}
+  .tgl.on::after{left:20px}
+  .radio{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:var(--radius-sm);transition:all .2s}
+  .radio.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-deep);font-weight:650}
+  .radio .r{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink-3);flex:none;display:grid;place-items:center}
+  .radio.on .r{border-color:var(--primary)}
+  .radio.on .r::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--primary)}
+  .stepper{display:flex;gap:8px;margin-bottom:16px}
+  .stp{flex:1;text-align:center;font-size:10.5px;font-weight:650;color:var(--ink-3);padding:8px;border-radius:var(--radius-sm);background:var(--surface-2);position:relative}
+  .stp.on{background:var(--primary-soft);color:var(--primary-deep)}
+  .stp.done{background:oklch(93% 0.04 150);color:var(--ok)}
+  .stp .num{display:block;font-family:var(--font-disp);font-size:14px;font-weight:760;margin-bottom:2px}
+  .bar{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .6s cubic-bezier(.22,1,.36,1)}
+
+  /* table */
+  table{width:100%;border-collapse:collapse}
+  th{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{font-size:12px;padding:9px 8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .cell-store b{font-weight:640;display:block;font-size:12.5px}
+  .cell-store small{font-size:10px;color:var(--ink-3)}
+  .op-btn{font-size:10.5px;font-weight:650;padding:3px 9px;border-radius:7px;cursor:pointer;border:1px solid var(--line);color:var(--ink-2);background:var(--surface);display:inline-block;margin-right:4px}
+  .op-btn:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .op-btn.danger{color:var(--danger);border-color:oklch(88% 0.05 30)}
+  .filter-chip{font-size:11px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+  .filter-chip.on{background:var(--primary-soft);border-color:oklch(88% 0.06 45);color:var(--primary-deep);font-weight:700}
+
+  /* buyer phone */
+  .buyer-wrap{display:flex;justify-content:center;gap:22px;align-items:flex-start;flex-wrap:wrap}
+  .phone{border:1px solid var(--line);border-radius:34px;overflow:hidden;background:var(--bg);box-shadow:0 24px 60px -20px oklch(30% 0.02 55/.3), inset 0 0 0 6px oklch(99% 0.005 72);width:380px}
+  .screen{height:600px;overflow-y:auto;scrollbar-width:none;position:relative;display:flex;flex-direction:column}
+  .screen::-webkit-scrollbar{display:none}
+  .b-status{display:flex;justify-content:space-between;padding:9px 18px 2px;font-size:11px;font-weight:650}
+  .b-head{display:flex;align-items:center;justify-content:space-between;padding:6px 15px 9px;gap:8px}
+  .b-back{font-size:17px;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:9px}
+  .b-back:hover{background:var(--surface-2)}
+  .b-title{font-family:var(--font-disp);font-weight:720;font-size:15px}
+  .b-page{flex:1}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:7px 4px 10px}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:600;color:var(--ink-3);cursor:pointer}
+  .tab .ti{font-size:17px;position:relative}
+  .tab.on{color:var(--primary-deep);font-weight:700}
+  .tab .cnt{position:absolute;top:-4px;right:-7px;background:var(--primary);color:#fff;font-size:8px;font-weight:750;width:13px;height:13px;border-radius:99px;display:grid;place-items:center}
+  .b-search{margin:0 14px 10px;display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:11.5px;color:var(--ink-3)}
+  .b-hero{margin:0 14px 12px;border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--primary),oklch(70% 0.2 30) 60%,oklch(80% 0.16 60));color:#fff;padding:17px 16px;position:relative;overflow:hidden;min-height:110px}
+  .b-hero::after{content:'';position:absolute;right:-24px;top:-30px;width:120px;height:120px;border-radius:50%;background:oklch(100% 0 0/.16)}
+  .b-hero .tag{display:inline-flex;background:oklch(100% 0 0/.2);font-size:9px;font-weight:750;letter-spacing:1px;padding:3px 8px;border-radius:99px;margin-bottom:7px}
+  .b-hero h2{font-family:var(--font-disp);font-size:19px;font-weight:780;letter-spacing:-.3px;line-height:1.15;position:relative;z-index:1}
+  .b-hero p{font-size:11px;opacity:.92;margin-top:5px;position:relative;z-index:1}
+  .b-hero .cta{display:inline-flex;background:#fff;color:var(--primary-deep);font-size:11px;font-weight:750;padding:6px 13px;border-radius:999px;margin-top:10px;position:relative;z-index:1}
+  .b-sec-title{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px}
+  .b-sec-title b{font-family:var(--font-disp);font-size:13.5px;font-weight:720}
+  .b-sec-title span{font-size:10.5px;color:var(--primary-deep);font-weight:650}
+  .b-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:0 14px 12px}
+  .b-cat{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .b-cat .ci{width:46px;height:46px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:19px}
+  .b-cat span{font-size:9.5px;font-weight:600;color:var(--ink-2)}
+  .b-prods{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px 16px}
+  .b-prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;transition:all .2s;cursor:pointer}
+  .b-prod:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+  .b-prod .img{aspect-ratio:1/1;display:grid;place-items:center;font-size:36px;position:relative;background:var(--surface-2)}
+  .b-prod .badge{position:absolute;top:6px;left:6px;background:var(--primary);color:#fff;font-size:8.5px;font-weight:750;padding:2px 6px;border-radius:99px}
+  .b-prod .info{padding:8px 9px 10px}
+  .b-prod .info b{font-size:11px;font-weight:620;display:block;line-height:1.35;min-height:30px}
+  .b-price{font-family:var(--font-disp);font-size:13px;font-weight:780;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+  .b-price del{font-size:9px;color:var(--ink-3);font-weight:500;margin-left:3px}
+  .b-add{width:26px;height:26px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:transform .15s}
+  .b-add:hover{transform:scale(1.1)}
+  .b-prodrow{display:flex;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:10px;margin:0 14px 9px;align-items:center}
+  .b-prodrow .im{width:52px;height:52px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;font-size:24px;flex:none}
+  .b-prodrow .in{flex:1;min-width:0}
+  .b-prodrow .in b{font-size:11.5px;font-weight:620;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .b-prodrow .in span{font-size:10px;color:var(--ink-3)}
+  .qty{display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:99px;padding:3px 8px;font-size:12px;font-weight:700}
+  .qty button{background:none;border:none;font-size:14px;cursor:pointer;color:var(--ink-2);font-weight:700;width:18px}
+  .b-addr{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;margin:0 14px 10px;display:flex;align-items:center;gap:10px}
+  .b-payopt{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;margin:0 14px 8px;cursor:pointer;transition:all .2s}
+  .b-payopt.on{border-color:var(--primary);background:var(--primary-soft)}
+  .b-payopt .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--surface-2)}
+  .b-payopt .tx{flex:1}
+  .b-payopt .tx b{font-size:12px;font-weight:650;display:block}
+  .b-payopt .tx span{font-size:10px;color:var(--ink-3)}
+  .b-checkout-btn{margin:0 14px 16px;width:calc(100% - 28px);background:var(--primary);color:#fff;border:none;border-radius:999px;padding:13px;font-size:13px;font-weight:750;cursor:pointer;font-family:var(--font-body)}
+  .b-checkout-btn:disabled{background:var(--surface-2);color:var(--ink-3);cursor:not-allowed}
+  .b-sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:13px 14px;margin:0 14px 12px}
+  .b-sumrow{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);padding:3px 0}
+  .b-sumrow.total{font-size:13px;font-weight:750;color:var(--ink);border-top:1px dashed var(--line);margin-top:5px;padding-top:7px}
+  .b-success{text-align:center;padding:30px 20px}
+  .b-success .ic{font-size:52px;margin-bottom:10px}
+  .b-success h2{font-family:var(--font-disp);font-size:19px;font-weight:760}
+  .b-success p{font-size:12px;color:var(--ink-2);margin-top:6px;line-height:1.6}
+  .b-query-input{margin:0 14px 10px}
+  .b-spec{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+  .b-spec-btn{font-size:11px;font-weight:650;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+  .b-spec-btn.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-deep)}
+  .b-spec-btn.dis{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+
+  /* ops */
+  .risk-banner{display:flex;align-items:center;gap:11px;border-radius:var(--radius-md);border:1px solid oklch(88% 0.07 30);background:linear-gradient(120deg,oklch(96% 0.03 30),oklch(94% 0.05 27));padding:11px 15px;margin-bottom:2px}
+  .risk-banner .ri{width:30px;height:30px;border-radius:10px;background:var(--danger);display:grid;place-items:center;color:#fff;font-size:14px;flex:none}
+  .risk-banner .rb{flex:1}
+  .risk-banner b{font-size:12.5px;font-weight:700;display:block}
+  .risk-banner span{font-size:11px;color:var(--ink-2)}
+  .risk-banner .btn{background:var(--danger);color:#fff;border:none;border-radius:999px;padding:7px 15px;font-size:11px;font-weight:700;cursor:pointer}
+  .donut{display:flex;align-items:center;gap:13px}
+  .donut-ring{width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--primary) 0 62%, var(--surface-2) 62% 100%);display:grid;place-items:center;flex:none}
+  .donut-ring i{width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal;font-family:var(--font-disp);font-weight:760;font-size:12px}
+  .lg{font-size:10.5px;color:var(--ink-2);line-height:1.7}
+  .lg b{color:var(--ink);font-weight:650}
+  .lg .bar{height:5px;border-radius:99px;background:var(--surface-2);margin-top:2px;overflow:hidden}
+  .lg .bar i{display:block;height:100%;background:var(--primary);border-radius:99px}
+
+  @media (max-width:960px){
+    .app-grid{grid-template-columns:1fr}
+    .side{display:none}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .metrics{grid-template-columns:1fr}
+    .top-actions .search{display:none}
+  }
+</style>
+
+<div class="shell">
+  <!-- End switch -->
+  <div class="switch" id="endSwitch">
+    <button class="sw-btn on" data-end="admin">🛍️ 商家后台</button>
+    <button class="sw-btn" data-end="buyer">📱 买家商城</button>
+    <button class="sw-btn" data-end="ops">🛡️ 平台运营端</button>
+  </div>
+
+  <!-- ============ ADMIN ============ -->
+  <div class="view on" id="view-admin">
+    <div class="app-grid">
+      <aside class="side">
+        <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SeaCart</div><div class="brand-sub">商家后台</div></div></div>
+        <div class="nav-label">经营</div>
+        <div class="nav-item on" data-admin="dashboard"><span class="nav-ico">▦</span> 工作台</div>
+        <div class="nav-item" data-admin="wizard"><span class="nav-ico">➜</span> 开店向导</div>
+        <div class="nav-item" data-admin="products"><span class="nav-ico">◫</span> 商品管理</div>
+        <div class="nav-item" data-admin="orders"><span class="nav-ico">☰</span> 订单管理 <span class="nav-badge" id="ordBadge">4</span></div>
+        <div class="nav-item" data-admin="marketing"><span class="nav-ico">✎</span> 营销中心</div>
+        <div class="nav-label">店铺</div>
+        <div class="nav-item" data-admin="themes"><span class="nav-ico">◧</span> 模板装修</div>
+        <div class="nav-item" data-admin="payments"><span class="nav-ico">◈</span> 支付设置</div>
+        <div class="nav-item" data-admin="shipping"><span class="nav-ico">⛟</span> 运费模板</div>
+        <div class="nav-item" data-admin="analytics"><span class="nav-ico">📊</span> 数据看板</div>
+        <div class="nav-item" data-admin="billing"><span class="nav-ico">◈</span> 套餐账单</div>
+      </aside>
+      <main class="main" id="adminMain"></main>
+    </div>
+  </div>
+
+  <!-- ============ BUYER ============ -->
+  <div class="view" id="view-buyer">
+    <div class="buyer-wrap">
+      <div class="phone">
+        <div class="screen" id="buyerScreen"></div>
+        <nav class="tabbar" id="buyerTab">
+          <div class="tab on" data-bpage="home"><span class="ti">🏠</span>首页</div>
+          <div class="tab" data-bpage="list"><span class="ti">🗂️</span>分类</div>
+          <div class="tab" data-bpage="cart"><span class="ti">🛒<span class="cnt" id="cartCnt">0</span></span>购物车</div>
+          <div class="tab" data-bpage="query"><span class="ti">📋</span>订单</div>
+          <div class="tab" data-bpage="home"><span class="ti">👤</span>我的</div>
+        </nav>
+      </div>
+      <div style="max-width:340px;padding-top:10px">
+        <div class="panel" style="margin-bottom:12px">
+          <h3 style="font-family:var(--font-disp);font-size:15px;font-weight:720;margin-bottom:10px">📱 买家端操作说明</h3>
+          <p style="font-size:12px;color:var(--ink-2);line-height:1.7">在手机模拟器中体验完整购物流程：<b style="color:var(--ink)">首页浏览 → 商品详情选规格 → 加购 → 购物车改数量 → 结算填地址 → 选支付方式 → 下单成功 → 订单查询</b>。右上角语言胶囊可切换语言/币种。</p>
+        </div>
+        <div class="panel">
+          <h3 style="font-family:var(--font-disp);font-size:15px;font-weight:720;margin-bottom:10px">🌐 本地化体验</h3>
+          <div style="font-size:12px;color:var(--ink-2);line-height:1.9">
+            <div>💬 多语言：EN / ID / TH / VI / PH</div>
+            <div>💰 本地支付：COD · OVO · DANA · GCash</div>
+            <div>🏪 移动优先：H5/PWA · 低端机适配</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPS ============ -->
+  <div class="view" id="view-ops">
+    <div class="app-grid">
+      <aside class="side">
+        <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SeaCart Ops</div><div class="brand-sub">平台运营端</div></div></div>
+        <div class="nav-label">运营</div>
+        <div class="nav-item on" data-ops="overview"><span class="nav-ico">▦</span> 数据总览</div>
+        <div class="nav-item" data-ops="tenants"><span class="nav-ico">▤</span> 租户管理</div>
+        <div class="nav-item" data-ops="subscriptions"><span class="nav-ico">☰</span> 订阅管理</div>
+        <div class="nav-label">平台</div>
+        <div class="nav-item" data-ops="plans"><span class="nav-ico">◈</span> 套餐管理</div>
+        <div class="nav-item" data-ops="risk"><span class="nav-ico">⚠</span> 风控中心 <span class="nav-badge" id="riskBadge">3</span></div>
+        <div class="nav-item" data-ops="events"><span class="nav-ico">📊</span> 埋点报表</div>
+      </aside>
+      <main class="main" id="opsMain"></main>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+
+/* ====== State ====== */
+const S = {
+  adminPage:'dashboard',
+  buyerPage:'home',
+  buyerLang:'ID',
+  cart:[{id:2,sku:'ES-30-RED',qty:1},{id:4,sku:'LP-07-MAT',qty:1}],
+  orders:[
+    {no:'SC20260803001',items:'保湿精华套装（2 件）',buyer:'Rina',addr:'雅加达南区 Jl.Melati 12',amt:'Rp 320.000',pm:'cod',ps:'待发货',os:'pending_shipment',timeline:['下单 08:12','COD 确认 09:05']},
+    {no:'SC20260803002',items:'防晒霜 SPF50 × 3',buyer:'Dewi',addr:'泗水 Jl.Pahlawan 8',amt:'Rp 195.000',pm:'wallet',ps:'待发货',os:'pending_shipment',timeline:['下单 09:20','已支付 OVO 09:21']},
+    {no:'SC20260803003',items:'口红礼盒（限量版）',buyer:'Putri',addr:'万隆 Jl.Braga 21',amt:'Rp 410.000',pm:'wallet',ps:'已发货',os:'shipped',timeline:['下单 昨天 15:40','已支付 DANA','J&T 已揽收 JT88231']},
+    {no:'SC20260802017',items:'卸妆水 500ml',buyer:'Maya',addr:'日惹 Jl.Malioboro 5',amt:'Rp 98.000',pm:'cod',ps:'已完成',os:'completed',timeline:['下单 8/2','COD 已确认','已送达']},
+    {no:'SC20260802012',items:'面霜保湿 50g',buyer:'Sari',addr:'三宝垄 Jl.Pandan 3',amt:'Rp 145.000',pm:'wallet',ps:'已完成',os:'completed',timeline:['下单 8/2','已支付','已送达']}
+  ],
+  products:[
+    {id:1,name:'哑光口红 #07',sku:'LP-07-MAT',price:'Rp 59.000',stock:0,status:'active',cat:'美妆'},
+    {id:2,name:'保湿精华液 30ml',sku:'ES-30-RED',price:'Rp 89.000',stock:3,status:'active',cat:'护肤'},
+    {id:3,name:'补水面膜 10片',sku:'MK-10-BOX',price:'Rp 45.000',stock:5,status:'active',cat:'护肤'},
+    {id:4,name:'防晒霜 SPF50',sku:'SS-50-PRO',price:'Rp 65.000',stock:28,status:'active',cat:'美妆'},
+    {id:5,name:'口红礼盒限量版',sku:'LP-BOX-LTD',price:'Rp 205.000',stock:12,status:'active',cat:'美妆'},
+    {id:6,name:'卸妆水 500ml',sku:'CM-500-MIC',price:'Rp 98.000',stock:40,status:'active',cat:'护肤'}
+  ],
+  codEnabled:false,gateway:'xendit',payMode:'test',
+  shippingRule:'free_above',
+  tenants:[
+    {name:'雅加达美妆店',sub:'jakarta-beauty',country:'🇮🇩 印尼',plan:'Starter',subs:'active',gmv:'$4,210',risk:'low',riskTxt:'低'},
+    {name:'曼谷潮玩屋',sub:'bkk-toyhouse',country:'🇹🇭 泰国',plan:'Pro',subs:'trialing',gmv:'$1,028',risk:'med',riskTxt:'中'},
+    {name:'马尼拉手机配件',sub:'mnl-mobile',country:'🇵🇭 菲律宾',plan:'Starter',subs:'active',gmv:'$2,956',risk:'med',riskTxt:'中'},
+    {name:'胡志明服饰店',sub:'sg-lifestyle',country:'🇻🇳 越南',plan:'Starter',subs:'expired',gmv:'$0',risk:'high',riskTxt:'高'},
+    {name:'新加坡家居生活',sub:'sg-home',country:'🇸🇬 新加坡',plan:'Pro',subs:'active',gmv:'$6,780',risk:'none',riskTxt:'—'}
+  ],
+  coupons:[{code:'WELCOME10',type:'percent',value:10,min:'Rp 100.000',end:'2026-09-30',status:'enabled',used:128}]
+};
+
+/* ====== Helpers ====== */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function statusPill(s){
+  const m={'待发货':['pri','待发货'],'已发货':['acc','已发货'],'已完成':['ok','已完成'],'已取消':['gray','已取消'],'已退款':['warn','已退款']};
+  const [c,t]=m[s]||['gray',s];return `<span class="pill ${c}">${t}</span>`;
+}
+function riskPill(r){
+  const m={low:['acc','低'],med:['warn','中'],high:['danger','高'],none:['gray','—']};
+  const [c,t]=m[r]||['gray',r];return `<span class="pill ${c}">${t}</span>`;
+}
+
+/* ====== End switch ====== */
+$('#endSwitch').addEventListener('click',e=>{
+  const b=e.target.closest('.sw-btn');if(!b)return;
+  $$('.sw-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const end=b.dataset.end;
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  $('#view-'+end).classList.add('on');
+});
+
+/* ====== Toast / modal close ====== */
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+/* ====== ADMIN render ====== */
+function renderAdmin(){
+  const p=S.adminPage;
+  const m=$('#adminMain');
+  const R={
+    dashboard:()=>`
+      <header class="topbar"><div class="greet"><h1>欢迎回来，Andi ✦</h1><p>今天是经营的第 9 天，店铺已产生 6 笔订单</p></div>
+      <div class="top-actions"><div class="search">🔍 搜索商品、订单…</div><div class="icon-btn dot">🔔</div><div class="avatar">A</div></div></header>
+      <section style="background:linear-gradient(120deg,oklch(99% 0.006 72),var(--primary-soft));border:1px solid oklch(89% 0.05 45);border-radius:var(--radius-lg);padding:15px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px"><b style="font-family:var(--font-disp);font-size:14px">🚀 30 分钟开出你的品牌网店</b><span style="font-size:11.5px;color:var(--ink-2)">3/4 已完成</span></div>
+        <div class="stepper">
+          <div class="stp done"><span class="num">✓</span>品牌设置</div>
+          <div class="stp done"><span class="num">✓</span>上架商品</div>
+          <div class="stp on"><span class="num">3</span>支付与运费</div>
+          <div class="stp"><span class="num">4</span>发布店铺</div>
+        </div>
+      </section>
+      <section class="metrics">
+        <div class="metric" style="--mbar:var(--primary)"><div class="k">今日订单</div><div class="v">6</div><div class="d up">▲ 2 vs 昨日</div></div>
+        <div class="metric" style="--mbar:var(--accent)"><div class="k">今日 GMV</div><div class="v">Rp 1.28jt</div><div class="d up">▲ 32% 环比</div></div>
+        <div class="metric" style="--mbar:var(--gold)"><div class="k">待发货</div><div class="v" id="pendingCount">2</div><div class="d down">⚠ 需及时处理</div></div>
+        <div class="metric" style="--mbar:oklch(60% 0.15 320)"><div class="k">店铺访问</div><div class="v">1,024</div><div class="d up">▲ 15% 本周</div></div>
+      </section>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>最近订单</h3><span class="link" data-goto="orders">查看全部 →</span></div>
+          ${S.orders.slice(0,4).map(o=>`<div class="row-list"><span style="font-family:var(--font-disp);font-size:11.5px;font-weight:700;color:var(--primary-deep);width:110px;flex:none">${o.no}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px;font-weight:620;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.items}</b><span style="font-size:10.5px;color:var(--ink-3)">${o.buyer} · ${o.addr.split(' ')[0]}</span></div><span style="font-family:var(--font-disp);font-size:12px;font-weight:720">${o.amt}</span>${statusPill(o.ps)}</div>`).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div class="panel"><div class="panel-head"><h3>库存预警</h3><span class="link" data-goto="products">管理 →</span></div>
+            ${S.products.filter(p=>p.stock<10).map(p=>`<div class="row-list"><div style="width:36px;height:36px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:15px;flex:none">${p.cat==='美妆'?'💄':'🧴'}</div><div style="flex:1;min-width:0"><b style="font-size:12px;font-weight:620;display:block">${p.name}</b><span style="font-size:10px;color:var(--ink-3)">SKU: ${p.sku}</span></div><span class="pill ${p.stock===0?'danger':'warn'}" style="font-size:10px">${p.stock===0?'已售罄':'剩 '+p.stock+' 件'}</span></div>`).join('')}
+          </div>
+          <div class="panel"><div class="panel-head"><h3>快捷操作</h3></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="qk" data-goto="products" style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer"><div style="width:28px;height:28px;border-radius:9px;background:var(--primary-soft);display:grid;place-items:center;font-size:13px">＋</div><div><b style="font-size:11.5px;font-weight:650;display:block">上架商品</b><span style="font-size:9.5px;color:var(--ink-3)">单件或批量</span></div></div>
+              <div class="qk" data-goto="orders" style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer"><div style="width:28px;height:28px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;font-size:13px">📦</div><div><b style="font-size:11.5px;font-weight:650;display:block">处理发货</b><span style="font-size:9.5px;color:var(--ink-3)">2 笔待处理</span></div></div>
+              <div class="qk" data-goto="payments" style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer"><div style="width:28px;height:28px;border-radius:9px;background:oklch(94% 0.06 85);display:grid;place-items:center;font-size:13px">💳</div><div><b style="font-size:11.5px;font-weight:650;display:block">配置支付</b><span style="font-size:9.5px;color:var(--ink-3)">COD ${S.codEnabled?'已':'未'}启用</span></div></div>
+              <div class="qk" data-goto="themes" style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);cursor:pointer"><div style="width:28px;height:28px;border-radius:9px;background:oklch(94% 0.04 320);display:grid;place-items:center;font-size:13px">🎨</div><div><b style="font-size:11.5px;font-weight:650;display:block">装修首页</b><span style="font-size:9.5px;color:var(--ink-3)">3 个区块</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>`,
+    wizard:()=>`
+      <header class="topbar"><div class="greet"><h1>开店向导</h1><p>4 步完成店铺基础设置（步骤可前进/回退）</p></div></header>
+      <div class="panel">
+        <div class="stepper"><div class="stp on" id="ws1"><span class="num">1</span>店铺信息</div><div class="stp" id="ws2"><span class="num">2</span>行业语言</div><div class="stp" id="ws3"><span class="num">3</span>选择模板</div><div class="stp" id="ws4"><span class="num">4</span>完成</div></div>
+        <div id="wizardBody">
+          <div class="field"><label class="form-label">店铺名称</label><input class="input" id="wName" value="雅加达美妆店" placeholder="输入店铺名称（1-60 字符）"></div>
+          <div class="form-grid">
+            <div class="field"><label class="form-label">主营行业</label><input class="input" id="wInd" value="美妆"></div>
+            <div class="field"><label class="form-label">主营语言</label><input class="input" id="wLang" value="印尼语 (ID)"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label class="form-label">主营货币</label><input class="input" id="wCur" value="IDR 印尼盾"></div>
+            <div class="field"><label class="form-label">联系电话</label><input class="input" id="wPhone" value="+62 812 3456 7890"></div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" data-wnext>下一步 →</button></div>
+        </div>
+      </div>`,
+    products:()=>`
+      <header class="topbar"><div class="greet"><h1>商品管理</h1><p>共 ${S.products.length} 件商品 · 支持单件创建与 Excel 批量导入</p></div>
+      <div class="top-actions"><button class="btn ghost sm">⬆ 批量导入</button><button class="btn pri sm" data-newprod>＋ 新建商品</button></div></header>
+      <div class="panel">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px">
+          <span class="filter-chip on" data-pfilter="all">全部</span><span class="filter-chip" data-pfilter="active">已上架</span><span class="filter-chip" data-pfilter="draft">草稿</span><span class="filter-chip" data-pfilter="archived">已归档</span>
+        </div>
+        <table>
+          <thead><tr><th>商品</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            ${S.products.map(p=>`<tr>
+              <td><div class="cell-store"><b>${p.name}</b><small>SKU: ${p.sku}</small></div></td>
+              <td><span class="pill gray">${p.cat}</span></td>
+              <td style="font-family:var(--font-disp);font-weight:700">${p.price}</td>
+              <td>${p.stock===0?'<span class="pill danger">缺货</span>':p.stock<10?`<span class="pill warn">${p.stock}</span>`:p.stock}</td>
+              <td>${p.status==='active'?'<span class="pill ok">已上架</span>':'<span class="pill gray">草稿</span>'}</td>
+              <td><span class="op-btn" data-editprod="${p.id}">编辑</span><span class="op-btn danger" data-delprod="${p.id}">${p.status==='active'?'下架':'删除'}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`,
+    orders:()=>`
+      <header class="topbar"><div class="greet"><h1>订单管理</h1><p>状态筛选 · 详情查看 · 发货操作 · 退款处理</p></div>
+      <div class="top-actions"><button class="btn ghost sm">⬇ 导出 CSV</button></div></header>
+      <div class="panel">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px">
+          <span class="filter-chip on" data-ofilter="all">全部</span><span class="filter-chip" data-ofilter="pending_shipment">待发货</span><span class="filter-chip" data-ofilter="shipped">已发货</span><span class="filter-chip" data-ofilter="completed">已完成</span>
+        </div>
+        <table>
+          <thead><tr><th>订单号</th><th>商品</th><th>买家</th><th>金额</th><th>支付</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            ${S.orders.map((o,i)=>`<tr>
+              <td style="font-family:var(--font-disp);font-weight:700;color:var(--primary-deep)">${o.no}</td>
+              <td><div class="cell-store"><b style="font-size:12px">${o.items}</b></div></td>
+              <td>${o.buyer}</td>
+              <td style="font-family:var(--font-disp);font-weight:700">${o.amt}</td>
+              <td>${o.pm==='cod'?'<span class="pill warn">COD</span>':'<span class="pill acc">钱包</span>'}</td>
+              <td>${statusPill(o.ps)}</td>
+              <td><span class="op-btn" data-vieword="${i}">详情</span>${o.os==='pending_shipment'?'<span class="op-btn pri" style="color:#fff;background:var(--primary);border:none" data-shipord="'+i+'">发货</span>':''}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`,
+    marketing:()=>`
+      <header class="topbar"><div class="greet"><h1>营销中心</h1><p>优惠券与限时折扣，驱动复购与转化</p></div>
+      <div class="top-actions"><button class="btn pri sm" data-newcoupon>＋ 新建优惠券</button></div></header>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>优惠券</h3></div>
+          ${S.coupons.map(c=>`<div class="row-list"><div style="width:42px;height:42px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center;font-size:15px;flex:none">🎟️</div><div style="flex:1"><b style="font-size:12.5px;font-weight:700;font-family:var(--font-disp);letter-spacing:.5px">${c.code}</b><span style="font-size:10.5px;color:var(--ink-3);display:block">${c.type==='percent'?'满减折扣 '+c.value+'%':'固定减 '+c.value} · 最低 ${c.min} · 至 ${c.end}</span></div><span class="pill ok">已用 ${c.used}</span><span class="pill gray">启用</span><span class="op-btn danger">停用</span></div>`).join('')}
+        </div>
+        <div class="panel"><div class="panel-head"><h3>限时折扣</h3><span class="link" data-newpromo>＋ 新建折扣</span></div>
+          <div style="display:flex;flex-direction:column;gap:9px;color:var(--ink-2);font-size:12px;line-height:1.7">设置商品级限时折扣，前台展示划线价与原价对比，促进冲动消费。可设置时间窗自动上/下架折扣。</div>
+          <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost sm" data-newpromo>创建第一个折扣</button></div>
+        </div>
+      </section>`,
+    themes:()=>`
+      <header class="topbar"><div class="greet"><h1>模板装修</h1><p>20+ 免费模板 · 配置式装修，无需技术</p></div></header>
+      <div class="cols">
+        <div class="panel"><div class="panel-head"><h3>模板市场</h3></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            ${['现代简约','活力美妆','自然清新','潮流街头'].map((t,i)=>`<div class="theme-card" data-theme="${t}" style="border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;transition:all .2s"><div style="height:84px;background:linear-gradient(135deg,${['var(--primary-soft),oklch(95% 0.03 50)','var(--accent-soft),oklch(95% 0.025 200)','oklch(94% 0.06 85),oklch(96% 0.04 70)','oklch(94% 0.04 320),oklch(96% 0.03 330)'][i]});display:grid;place-items:center;font-size:26px">🏪</div><div style="padding:10px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px;font-weight:650">${t}</b><span class="op-btn">预览</span></div></div>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost sm">保存草稿</button><button class="btn pri sm">应用模板</button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div class="panel"><div class="panel-head"><h3>品牌设置</h3><span class="link" data-goto="billing">更多 →</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><div style="width:52px;height:52px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;font-size:22px">🛍️</div><div style="flex:1"><b style="font-size:12.5px;font-weight:650;display:block">雅加达美妆店</b><span style="font-size:10.5px;color:var(--ink-3)">品牌色：珊瑚橙 #FF6B4A</span></div><span class="op-btn">编辑</span></div>
+          </div>
+          <div class="panel"><div class="panel-head"><h3>首页区块配置</h3></div>
+            ${['hero:轮播图','product_recommend:商品推荐','category_nav:分类导航'].map(s=>`<div class="row-list"><div style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-size:13px">${s.split(':')[0]==='hero'?'🖼️':s.split(':')[0]==='product_recommend'?'🛍️':'🗂️'}</div><div style="flex:1"><b style="font-size:12px;font-weight:620">${s.split(':')[1]}</b></div><span class="pill ok">启用</span><span class="op-btn">排序</span><span class="op-btn danger">停用</span></div>`).join('')}
+          </div>
+        </div>
+      </div>`,
+    payments:()=>`
+      <header class="topbar"><div class="greet"><h1>支付设置</h1><p>COD + 本地钱包/银行卡（Xendit / Midtrans / PayMongo）</p></div></header>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>支付方式</h3></div>
+          <div class="switch-row"><div><b>COD 货到付款</b><span>买家收到商品后现金/扫码支付</span></div><div class="tgl ${S.codEnabled?'on':''}" data-tgl="cod"></div></div>
+          <div class="switch-row"><div><b>本地钱包与银行卡</b><span>OVO · DANA · GCash · PromptPay</span></div><div class="tgl on" data-tgl="wallet"></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>网关配置</h3><span class="pill ${S.payMode==='test'?'warn':'ok'}">${S.payMode==='test'?'测试模式':'生产模式'}</span></div>
+          <div class="field"><label class="form-label">支付聚合商</label>
+            <div style="display:flex;gap:8px">${['xendit','midtrans','paymongo'].map(g=>`<div class="radio ${S.gateway===g?'on':''}" data-gw="${g}" style="flex:1;justify-content:center">${g==='xendit'?'Xendit':g==='midtrans'?'Midtrans':'PayMongo'}</div>`).join('')}</div>
+          </div>
+          <div class="field"><label class="form-label">API 密钥（加密存储）</label><input class="input" type="password" value="xnd_public_••••••••" readonly></div>
+          <div class="field"><label class="form-label">签名密钥</label><input class="input" type="password" value="whsec_••••••••" readonly></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-testconn>🔌 测试连接</button><button class="btn pri sm" data-togglemode>${S.payMode==='test'?'切换到生产模式':'切换到测试模式'}</button></div>
+          <div style="font-size:11px;color:var(--ink-3);margin-top:9px">生产模式切换需二次确认；切换后前台支付使用对应配置</div>
+        </div>
+      </section>`,
+    shipping:()=>`
+      <header class="topbar"><div class="greet"><h1>运费模板</h1><p>支持免邮 / 固定运费 / 满额包邮，按地区配置</p></div>
+      <div class="top-actions"><button class="btn pri sm" data-newship>＋ 新建模板</button></div></header>
+      <div class="panel">
+        <div class="switch-row"><div><b>默认模板：全国包邮（满额包邮）</b><span>满 Rp 200.000 免运费 · 适用全部地区</span></div><span class="pill ok">默认</span></div>
+        <div class="switch-row"><div><b>固定运费：偏远地区</b><span>固定 Rp 25.000 · 适用巴布亚等</span></div><div class="tgl" data-tgl="ship2"></div></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost sm" data-newship>＋ 新建模板</button><button class="btn pri sm">保存设置</button></div>
+      </div>
+      <div class="panel" style="margin-top:13px">
+        <div class="panel-head"><h3>发货物流</h3><span class="pill acc">J&T / Ninja Van / Flash / Grab</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${['J&T Express','Ninja Van','Flash Express','Grab Express'].map(c=>`<span style="font-size:11px;font-weight:650;padding:6px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface)">${c}</span>`).join('')}</div>
+      </div>`,
+    analytics:()=>`
+      <header class="topbar"><div class="greet"><h1>数据看板</h1><p>核心经营指标与商品表现</p></div>
+      <div class="top-actions"><div style="display:flex;gap:6px">${['7天','30天'].map((t,i)=>`<span class="filter-chip ${i===1?'on':''}" style="font-size:11px">${t}</span>`).join('')}</div></div></header>
+      <section class="metrics">
+        <div class="metric" style="--mbar:var(--primary)"><div class="k">订单数</div><div class="v">86</div><div class="d up">▲ 18%</div></div>
+        <div class="metric" style="--mbar:var(--accent)"><div class="k">GMV</div><div class="v">Rp 18.4jt</div><div class="d up">▲ 32%</div></div>
+        <div class="metric" style="--mbar:var(--gold)"><div class="k">访问量</div><div class="v">9,420</div><div class="d up">▲ 15%</div></div>
+        <div class="metric" style="--mbar:oklch(60% 0.15 320)"><div class="k">转化率</div><div class="v">3.2%</div><div class="d up">▲ 0.4%</div></div>
+      </section>
+      <div class="panel">
+        <div class="panel-head"><h3>商品销量排行</h3><span class="link">导出 →</span></div>
+        ${[['保湿精华液 30ml',124,'Rp 11.0jt'],['哑光口红 #07',98,'Rp 5.8jt'],['防晒霜 SPF50',76,'Rp 4.9jt'],['补水面膜 10片',65,'Rp 2.9jt']].map((r,i)=>`<div class="row-list"><span style="font-family:var(--font-disp);font-weight:760;width:24px;color:${i===0?'var(--primary)':'var(--ink-3)'}">${i+1}</span><div style="flex:1"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b style="font-size:12px;font-weight:620">${r[0]}</b><span style="font-size:11px;color:var(--ink-3)">${r[1]} 件 · ${r[2]}</span></div><div class="bar"><i style="width:${[100,82,64,45][i]}%"></i></div></div></div>`).join('')}
+      </div>`,
+    billing:()=>`
+      <header class="topbar"><div class="greet"><h1>套餐与账单</h1><p>极低订阅价 + 0 交易抽成</p></div></header>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>当前套餐</h3><span class="pill warn">试用期剩 5 天</span></div>
+          <div style="font-family:var(--font-disp);font-size:26px;font-weight:780">Starter <span style="font-size:13px;color:var(--ink-3);font-weight:500">$9/月</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin:13px 0;font-size:12px;color:var(--ink-2)">
+            <div>✓ 商品上限 100 个</div><div>✓ COD + 本地钱包</div><div>✓ 优惠券与折扣</div><div>✓ 数据看板</div>
+          </div>
+          <button class="btn pri sm" data-upgrade>升级到 Pro</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>账单记录</h3></div>
+          <div class="row-list"><div style="flex:1"><b style="font-size:12px;font-weight:620;display:block">Starter 月费</b><span style="font-size:10.5px;color:var(--ink-3)">2026-08-01 · 试用期（免费）</span></div><span class="pill gray">$0</span></div>
+          <div class="row-list"><div style="flex:1"><b style="font-size:12px;font-weight:620;display:block">Pro 升级</b><span style="font-size:10.5px;color:var(--ink-3)">升级后 $19/月 自动扣费</span></div><span class="op-btn">查看</span></div>
+        </div>
+      </section>`
+  };
+  m.innerHTML=R[p]();
+  $$('.nav-item').forEach(n=>n.classList.toggle('on',n.dataset.admin===p));
+  bindAdmin();
+}
+
+/* ====== Admin interactions ====== */
+function bindAdmin(){
+  $$('.nav-item[data-admin]').forEach(n=>n.addEventListener('click',()=>{S.adminPage=n.dataset.admin;renderAdmin()}));
+  $$('[data-goto]').forEach(el=>el.addEventListener('click',()=>{S.adminPage=el.dataset.goto;renderAdmin()}));
+  $$('.qk').forEach(el=>el.addEventListener('click',()=>{S.adminPage=el.dataset.goto;renderAdmin()}));
+  const wb=$('#wizardBody');
+  if(wb){
+    let step=1;
+    const renderStep=s=>{
+      step=s;
+      [1,2,3,4].forEach(i=>{const el=$('#ws'+i);el.className='stp'+(i<step?' done':i===step?' on':'')});
+      wb.innerHTML = step===1?`
+        <div class="field"><label class="form-label">店铺名称</label><input class="input" value="${esc($('#wName').value)}"></div>
+        <div class="form-grid"><div class="field"><label class="form-label">主营行业</label><input class="input" value="${esc($('#wInd').value)}"></div><div class="field"><label class="form-label">主营语言</label><input class="input" value="${esc($('#wLang').value)}"></div></div>
+        <div class="form-grid"><div class="field"><label class="form-label">主营货币</label><input class="input" value="${esc($('#wCur').value)}"></div><div class="field"><label class="form-label">联系电话</label><input class="input" value="${esc($('#wPhone').value)}"></div></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" data-wnext>下一步 →</button></div>`
+      : step===2?`
+        <div class="field"><label class="form-label">模板行业推荐（影响首页风格）</label></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${['美妆','服饰','3C','食品','家居'].map(t=>`<span class="filter-chip ${t==='美妆'?'on':''}" style="font-size:12px">${t}</span>`).join('')}</div>
+        <div class="field"><label class="form-label">首发目标市场（决定语言与支付接入优先级）</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${['🇮🇩 印尼','🇹🇭 泰国','🇻🇳 越南','🇵🇭 菲律宾'].map(c=>`<div class="radio on" style="font-size:12px">${c}</div>`).join('')}</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-wprev>← 上一步</button><button class="btn pri" data-wnext>下一步 →</button></div>`
+      : step===3?`
+        <div class="field"><label class="form-label">选择模板（未选择不可完成）</label></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px">
+          ${['现代简约','活力美妆'].map(t=>`<div class="theme-card" data-wtheme="${t}" style="border:1px solid ${t==='活力美妆'?'var(--primary)':'var(--line)'};border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;padding-bottom:8px"><div style="height:64px;background:${t==='现代简约'?'var(--surface-2)':'var(--primary-soft)'};display:grid;place-items:center;font-size:20px">🏪</div><div style="padding:7px 10px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:11.5px;font-weight:650">${t}</b><span style="font-size:9px;font-weight:750;color:${t==='活力美妆'?'var(--primary-deep)':'var(--ink-3)'}">${t==='活力美妆'?'已选 ✓':'选择'}</span></div></div>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" data-wprev>← 上一步</button><button class="btn pri" data-wnext>下一步 →</button></div>`
+      : `
+        <div style="text-align:center;padding:18px 0">
+          <div style="font-size:44px;margin-bottom:10px">🎉</div>
+          <b style="font-family:var(--font-disp);font-size:17px;font-weight:760">开店基础配置已完成！</b>
+          <p style="font-size:12px;color:var(--ink-2);margin-top:6px">发布后您的店铺将上线子域名 <b style="color:var(--primary-deep)">jakarta-beauty.seacart.com</b></p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><button class="btn ghost" data-wprev>← 上一步</button><button class="btn pri" data-wfinish>发布店铺 →</button></div>
+        </div>`;
+      $$('[data-wnext]').forEach(b=>b.addEventListener('click',()=>{if(step<4)renderStep(step+1)}));
+      $$('[data-wprev]').forEach(b=>b.addEventListener('click',()=>{if(step>1)renderStep(step-1)}));
+      $$('.theme-card[data-wtheme]').forEach(c=>c.addEventListener('click',()=>{$$('.theme-card[data-wtheme]').forEach(x=>x.style.borderColor='var(--line)');c.style.borderColor='var(--primary)';toast('已选择模板：'+c.dataset.wtheme)}));
+      $$('[data-wfinish]').forEach(b=>b.addEventListener('click',()=>{toast('🎉 店铺已发布上线！');S.adminPage='dashboard';renderAdmin()}));
+    };
+    renderStep(1);
+  }
+  $$('[data-newprod]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>新建商品</h3>
+    <div class="field"><label class="form-label">商品标题</label><input class="input" placeholder="如：保湿精华液 30ml"></div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">价格</label><input class="input" placeholder="Rp 89.000"></div>
+      <div class="field"><label class="form-label">库存</label><input class="input" type="number" value="10"></div>
+    </div>
+    <div class="field"><label class="form-label">分类</label>
+      <div style="display:flex;gap:8px">${['美妆','护肤','服饰'].map(c=>`<div class="radio on" style="font-size:11.5px">${c}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label class="form-label">多规格</label><div style="display:flex;gap:8px"><div class="radio on" style="font-size:11.5px">单规格</div><div class="radio" style="font-size:11.5px">多规格（颜色/尺码）</div></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('商品已保存为草稿')">保存</button></div>`)));
+  $$('[data-editprod]').forEach(b=>b.addEventListener('click',()=>{const p=S.products.find(x=>x.id==+b.dataset.editprod);openModal(`
+    <h3>编辑商品</h3>
+    <div class="field"><label class="form-label">商品标题</label><input class="input" value="${p.name}"></div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">价格</label><input class="input" value="${p.price}"></div>
+      <div class="field"><label class="form-label">库存</label><input class="input" type="number" value="${p.stock}"></div>
+    </div>
+    <div class="field"><label class="form-label">SKU</label><input class="input" value="${p.sku}"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('商品已更新')">保存</button></div>`)}));
+  $$('[data-delprod]').forEach(b=>b.addEventListener('click',()=>{const p=S.products.find(x=>x.id==+b.dataset.delprod);openModal(`
+    <h3>${p.status==='active'?'下架商品':'删除商品'}</h3>
+    <p style="font-size:12.5px;color:var(--ink-2);line-height:1.7">确认${p.status==='active'?'下架':'删除'}「${p.name}」？下架后前台立即不可见，不影响已生成订单；有历史订单的商品仅可归档。</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn danger" onclick="closeModal();toast('已${p.status==='active'?'下架':'删除'}：'+'${p.name}')">确认${p.status==='active'?'下架':'删除'}</button></div>`)}));
+  $$('[data-vieword]').forEach(b=>b.addEventListener('click',()=>{const o=S.orders[+b.dataset.vieword];openModal(`
+    <h3>订单详情 · ${o.no}</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${o.timeline.map((t,i)=>`<span style="font-size:10.5px;font-weight:650;padding:4px 9px;border-radius:99px;background:${i===0?'var(--primary-soft)':'var(--surface-2)'};color:${i===0?'var(--primary-deep)':'var(--ink-3)'}">${t}</span>`).join('')}</div>
+    <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:12px;margin-bottom:11px">
+      <div class="b-sumrow"><span>商品小计</span><span>${o.amt}</span></div>
+      <div class="b-sumrow"><span>运费</span><span>Rp 0（满额包邮）</span></div>
+      <div class="b-sumrow total"><span>合计</span><span>${o.amt}</span></div>
+    </div>
+    <div class="field"><label class="form-label">收货信息</label><div style="font-size:12px;color:var(--ink-2);line-height:1.7">${o.buyer}<br>${o.addr}</div></div>
+    <div class="field"><label class="form-label">支付方式</label><div>${o.pm==='cod'?'<span class="pill warn">COD 货到付款</span>':'<span class="pill acc">本地钱包</span>'}</div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">关闭</button>${o.os==='pending_shipment'?`<button class="btn pri" onclick="closeModal();shipOrder('${o.no}')">去发货</button>`:''}</div>`)}));
+  $$('[data-shipord]').forEach(b=>b.addEventListener('click',()=>shipOrder(S.orders[+b.dataset.shipord].no)));
+  $$('[data-tgl]').forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on');if(t.dataset.tgl==='cod'){S.codEnabled=t.classList.contains('on');toast(S.codEnabled?'COD 已启用':'COD 已关闭');renderAdmin()}}));
+  $$('[data-gw]').forEach(g=>g.addEventListener('click',()=>{$$('[data-gw]').forEach(x=>x.classList.remove('on'));g.classList.add('on');S.gateway=g.dataset.gw;toast('已选择网关：'+g.dataset.gw)}));
+  $$('[data-testconn]').forEach(b=>b.addEventListener('click',()=>toast('🔌 测试连接成功，网关可用')));
+  $$('[data-togglemode]').forEach(b=>b.addEventListener('click',()=>{openModal(`
+    <h3>切换到${S.payMode==='test'?'生产':'测试'}模式</h3>
+    <p style="font-size:12.5px;color:var(--ink-2);line-height:1.7">${S.payMode==='test'?'切换后前台支付将使用真实网关扣款，请确认密钥正确。':'切换后仅用于测试模拟支付。'}此操作将记录操作日志。</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn danger" onclick="S.payMode=S.payMode==='test'?'live':'test';closeModal();toast('已切换到'+ (S.payMode==='test'?'测试模式':'生产模式'));renderAdmin()">确认切换</button></div>`)}));
+  $$('[data-newship]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>新建运费模板</h3>
+    <div class="field"><label class="form-label">模板名称</label><input class="input" placeholder="如：全国包邮"></div>
+    <div class="field"><label class="form-label">计费规则</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${['free','fixed','free_above'].map(r=>`<div class="radio ${S.shippingRule===r?'on':''}" data-shiprule="${r}" style="font-size:11.5px">${r==='free'?'免邮':r==='fixed'?'固定运费':'满额包邮'}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label class="form-label">适用地区</label><input class="input" value="全部地区"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('运费模板已创建')">保存</button></div>`)));
+  $$('[data-shiprule]').forEach(r=>r.addEventListener('click',()=>{$$('[data-shiprule]').forEach(x=>x.classList.remove('on'));r.classList.add('on');S.shippingRule=r.dataset.shiprule}));
+  $$('[data-newcoupon]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>新建优惠券</h3>
+    <div class="field"><label class="form-label">优惠码</label><input class="input" placeholder="如：WELCOME10"></div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">折扣类型</label><input class="input" value="百分比"></div>
+      <div class="field"><label class="form-label">折扣值</label><input class="input" type="number" placeholder="10"></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">最低订单金额</label><input class="input" placeholder="Rp 100.000"></div>
+      <div class="field"><label class="form-label">有效期至</label><input class="input" type="date" value="2026-09-30"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('优惠券已创建')">保存</button></div>`)));
+  $$('[data-newpromo]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>新建限时折扣</h3>
+    <div class="field"><label class="form-label">选择商品</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${S.products.slice(0,4).map(p=>`<span class="filter-chip on" style="font-size:11px">${p.name}</span>`).join('')}</div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">折扣百分比</label><input class="input" type="number" placeholder="50"></div>
+      <div class="field"><label class="form-label">时间窗</label><input class="input" type="date" value="2026-08-31"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('限时折扣已创建，前台将展示划线价')">保存</button></div>`)));
+  $$('[data-upgrade]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>升级到 Pro 套餐</h3>
+    <div style="font-size:12.5px;color:var(--ink-2);line-height:1.8">Pro 套餐 <b style="color:var(--ink)">$19/月</b>：商品上限 500、员工账号 5 个、优先客服、高级报表。</div>
+    <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:11px;font-size:11.5px;color:var(--ink-2);margin-top:10px">支付成功即时生效，未成功保留原套餐。</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">暂不</button><button class="btn pri" onclick="closeModal();toast('已提交升级，跳转支付…')">确认升级</button></div>`)));
+}
+
+/* ====== ship order helper ====== */
+function shipOrder(no){
+  openModal(`
+    <h3>发货 · ${no}</h3>
+    <div class="field"><label class="form-label">物流公司</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${['J&T Express','Ninja Van','Flash','Grab'].map((c,i)=>`<div class="radio ${i===0?'on':''}" style="font-size:11.5px">${c}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label class="form-label">运单号</label><input class="input" placeholder="如 JT88231004"></div>
+    <div style="font-size:11px;color:var(--ink-3)">提交后订单转为「已发货」，前台买家可见运单信息</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="doShip('${no}')">确认发货</button></div>`);
+}
+function doShip(no){
+  const o=S.orders.find(x=>x.no===no);
+  if(o){o.ps='已发货';o.os='shipped';o.timeline=['下单','已支付','J&T 已揽收'];}
+  closeModal();toast('🚚 订单 '+no+' 已发货');renderAdmin();
+}
+
+/* ====== BUYER ====== */
+const PRODUCTS=[
+  {id:1,name:'哑光口红 #07 丝绒质地',price:59000,old:118000,cat:'美妆',img:'💄',stock:20,specs:['#07','#09','#12']},
+  {id:2,name:'保湿精华液 30ml 玻尿酸',price:89000,old:0,cat:'护肤',img:'🧴',stock:3,specs:['30ml','50ml']},
+  {id:3,name:'补水面膜 10 片装',price:45000,old:0,cat:'护肤',img:'🧖',stock:15,specs:['10片']},
+  {id:4,name:'防晒霜 SPF50 PA++++',price:65000,old:89000,cat:'美妆',img:'☀️',stock:28,specs:['50ml','100ml']}
+];
+let buyerProd=PRODUCTS[0], buyerSpec=PRODUCTS[0].specs[0], buyerAddr={name:'Rina',phone:'+62 812 3456',addr:'Jl. Melati No.12',city:'雅加达'}, payMethod='cod', couponApplied=false, buyerOrder={no:'',total:0,pm:''};
+
+function fmtRp(n){return 'Rp '+n.toLocaleString('id-ID')}
+function renderBuyer(){
+  const p=S.buyerPage, scr=$('#buyerScreen');
+  $$('#buyerTab .tab').forEach(t=>t.classList.toggle('on',t.dataset.bpage===p));
+  $('#cartCnt').textContent=S.cart.reduce((a,c)=>a+c.qty,0);
+  const R={
+    home:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div><div style="font-family:var(--font-disp);font-weight:780;font-size:17px">雅加达美妆店 <span style="font-size:8.5px;color:var(--ink-3);font-weight:500">SEACART STORE</span></div></div>
+        <div style="display:flex;gap:7px;align-items:center"><span class="lang-pill" style="display:flex;align-items:center;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:650;cursor:pointer" id="langBtn">🌐 <b style="color:var(--primary-deep)">${S.buyerLang}</b></span><div style="width:30px;height:30px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:13px">🔔</div></div></div>
+      <div class="b-search">🔍 搜索口红、精华、防晒…</div>
+      <div class="b-hero"><span class="tag">PROMO SPESIAL</span><h2>全场满 Rp 200rb<br>免运费 🚚</h2><p>新店开业限时 7 天 · 支持 COD & OVO</p><span class="cta">立即选购</span></div>
+      <div class="b-sec-title"><b>商品分类</b><span>查看全部</span></div>
+      <div class="b-cats">
+        ${['美妆','护肤','服饰','食品','3C'].map((c,i)=>`<div class="b-cat" style="cursor:pointer" data-bcat="${c}"><div class="ci" style="background:${['var(--primary-soft)','var(--accent-soft)','oklch(94% 0.06 85)','oklch(94% 0.04 320)','oklch(94% 0.035 220)'][i]};border-color:${['oklch(89% 0.06 45)','oklch(89% 0.045 195)','oklch(90% 0.06 80)','oklch(90% 0.04 320)','oklch(90% 0.035 220)'][i]}">${['💄','🧴','👗','🍫','📱'][i]}</div><span>${c}</span></div>`).join('')}
+      </div>
+      <div style="margin:0 14px 12px;border-radius:var(--radius-md);background:linear-gradient(120deg,oklch(96% 0.05 40),oklch(94% 0.06 85));border:1px solid oklch(90% 0.06 60);padding:11px 13px;display:flex;align-items:center;gap:10px">
+        <div style="flex:1"><b style="font-size:12.5px;font-weight:740;display:flex;align-items:center;gap:5px">⚡ Flash Sale</b><span style="font-size:10px;color:var(--ink-2);display:block;margin-top:2px">精选美妆限时 5 折</span></div>
+        <div style="display:flex;gap:3px;align-items:center"><i style="background:var(--primary-deep);color:#fff;font-style:normal;font-size:10px;font-weight:750;padding:3px 6px;border-radius:6px">02</i><i style="color:var(--ink-2);font-style:normal;font-size:10px">:</i><i style="background:var(--primary-deep);color:#fff;font-style:normal;font-size:10px;font-weight:750;padding:3px 6px;border-radius:6px">18</i><i style="color:var(--ink-2);font-style:normal;font-size:10px">:</i><i style="background:var(--primary-deep);color:#fff;font-style:normal;font-size:10px;font-weight:750;padding:3px 6px;border-radius:6px">45</i></div>
+      </div>
+      <div class="b-sec-title"><b>为你推荐</b><span>查看全部</span></div>
+      <div class="b-prods">
+        ${PRODUCTS.map(p=>`<div class="b-prod" data-bdetail="${p.id}"><div class="img">${p.old?'<span class="badge">-'+Math.round((1-p.price/p.old)*100)+'%</span>':''}${p.img}</div><div class="info"><b>${p.name}</b><div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><div class="b-price">${fmtRp(p.price)}${p.old?`<del>${fmtRp(p.old)}</del>`:''}</div><button class="b-add" data-badd="${p.id}" style="background:${p.stock===0?'var(--surface-2)':'var(--primary)'};color:${p.stock===0?'var(--ink-3)':'#fff'}" ${p.stock===0?'disabled':''}>＋</button></div></div></div>`).join('')}
+      </div>`,
+    list:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div class="b-back" data-bback>←</div><div class="b-title">商品列表</div><div style="width:30px"></div></div>
+      <div class="b-search">🔍 搜索商品…</div>
+      <div style="display:flex;gap:6px;padding:0 14px 10px;flex-wrap:wrap">
+        ${['全部','美妆','护肤','服饰','食品'].map((c,i)=>`<span class="filter-chip ${i===0?'on':''}" style="font-size:10.5px;padding:4px 10px" data-bflt="${c}">${c}</span>`).join('')}
+      </div>
+      <div class="b-prods">
+        ${PRODUCTS.map(p=>`<div class="b-prod" data-bdetail="${p.id}"><div class="img">${p.old?'<span class="badge">-'+Math.round((1-p.price/p.old)*100)+'%</span>':''}${p.img}</div><div class="info"><b>${p.name}</b><div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><div class="b-price">${fmtRp(p.price)}</div><button class="b-add" data-badd="${p.id}">＋</button></div></div></div>`).join('')}
+      </div>`,
+    detail:()=>{const p=buyerProd;return `
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div class="b-back" data-bback>←</div><div class="b-title">商品详情</div><div style="width:30px"></div></div>
+      <div style="margin:0 14px;height:220px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--primary-soft),oklch(95% 0.03 50));display:grid;place-items:center;font-size:70px;position:relative">${p.old?'<span class="badge" style="position:absolute;top:12px;left:12px;background:var(--primary);color:#fff;font-size:10px;font-weight:750;padding:4px 10px;border-radius:99px">-'+Math.round((1-p.price/p.old)*100)+'%</span>':''}${p.img}</div>
+      <div style="padding:13px 14px 0">
+        <b style="font-family:var(--font-disp);font-size:16px;font-weight:720">${p.name}</b>
+        <div style="display:flex;align-items:baseline;gap:8px;margin:7px 0"><span class="b-price" style="font-size:20px">${fmtRp(p.price)}</span>${p.old?`<del style="font-size:11px;color:var(--ink-3)">${fmtRp(p.old)}</del>`:''}<span class="pill ok" style="font-size:9px">${p.stock>5?'现货':p.stock>0?'仅剩 '+p.stock+' 件':'缺货'}</span></div>
+        <div style="font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-bottom:11px">东南亚热卖爆款，正品保障，支持 COD 货到付款与本地钱包支付。</div>
+      </div>
+      <div style="padding:0 14px 7px"><b style="font-size:12px;font-weight:650">选择规格</b></div>
+      <div class="b-spec" id="specWrap">
+        ${p.specs.map(s=>`<span class="b-spec-btn ${s===buyerSpec?'on':''}" data-bspec="${s}" style="${p.stock===0?'pointer-events:none;opacity:.5':''}">${s}</span>`).join('')}
+      </div>
+      <div style="padding:0 14px;display:flex;gap:8px;margin-top:12px;margin-bottom:16px">
+        <button class="b-add" style="width:44px;height:44px;font-size:18px;flex:none" data-baddcart="${p.id}">＋</button>
+        <button class="b-checkout-btn" style="margin:0;flex:1;background:var(--primary);color:#fff;border:none;border-radius:999px;padding:13px;font-size:13px;font-weight:750;cursor:pointer" data-bbuynow="${p.id}">立即购买</button>
+      </div>`},
+    cart:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div class="b-back" data-bback>←</div><div class="b-title">购物车</div><div style="width:30px"></div></div>
+      ${S.cart.length===0?`
+        <div class="b-success"><div class="ic">🛒</div><h2>购物车空空如也</h2><p>快去挑选心仪的商品吧</p><button class="btn pri sm" style="margin-top:14px" data-bpage="home">去逛逛</button></div>`
+      :`${S.cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `
+        <div class="b-prodrow"><div class="im">${p.img}</div><div class="in"><b>${p.name}</b><span>${p.specs[0]} · ${fmtRp(p.price)}</span>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:6px"><div class="qty"><button data-bqty="-1" data-bid="${c.id}">−</button>${c.qty}<button data-bqty="1" data-bid="${c.id}">＋</button></div><span style="font-size:10px;color:var(--danger);cursor:pointer" data-bdel="${c.id}">删除</span></div>
+        </div><div class="b-price">${fmtRp(p.price*c.qty)}</div></div>`}).join('')}
+      <div class="b-sum">
+        <div class="b-sumrow"><span>商品小计</span><span>${fmtRp(cartTotal())}</span></div>
+        <div class="b-sumrow"><span>运费</span><span>${cartTotal()>=200000?'<span style="color:var(--ok)">免邮</span>':'Rp 25.000'}</span></div>
+        <div class="b-sumrow total"><span>合计</span><span>${fmtRp(cartTotal()+(cartTotal()>=200000?0:25000))}</span></div>
+      </div>
+      <button class="b-checkout-btn" data-bcheckout>去结算（${S.cart.reduce((a,c)=>a+c.qty,0)} 件）</button>`}`,
+    checkout:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div class="b-back" data-bback>←</div><div class="b-title">确认订单</div><div style="width:30px"></div></div>
+      <div class="b-addr" style="cursor:pointer" id="addrBox"><div style="width:32px;height:32px;border-radius:9px;background:var(--primary-soft);display:grid;place-items:center;font-size:14px">📍</div><div style="flex:1"><b style="font-size:12px;font-weight:650">${buyerAddr.name} · ${buyerAddr.phone}</b><span style="font-size:10.5px;color:var(--ink-3);display:block">${buyerAddr.addr} · ${buyerAddr.city}</span></div><span style="font-size:11px;color:var(--primary-deep);font-weight:650">编辑</span></div>
+      <div style="margin:0 14px 8px"><b style="font-size:11.5px;font-weight:650;display:block;margin-bottom:7px">配送方式</b>
+        <div class="radio on" style="font-size:11.5px;margin-bottom:6px">标准配送 · 3-5 天 <span style="margin-left:auto;font-weight:700">${cartTotal()>=200000?'免邮':'Rp 25.000'}</span></div>
+      </div>
+      <div style="margin:0 14px 8px;display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px dashed ${couponApplied?'var(--ok)':'var(--line)'};border-radius:var(--radius-md);padding:11px 13px;cursor:pointer" id="couponRow">
+        <div style="font-size:11.5px;color:${couponApplied?'var(--ok)':'var(--ink-2)'}">${couponApplied?'🎟️ 已应用 WELCOME10 九折':'🎟️ 输入优惠券'}</div>
+        <span style="font-size:10.5px;color:var(--primary-deep);font-weight:650">${couponApplied?'取消':'使用'}</span>
+      </div>
+      <div style="margin:0 14px 8px"><b style="font-size:11.5px;font-weight:650;display:block;margin-bottom:7px">支付方式</b></div>
+      <div class="b-payopt on" data-bpay="cod"><div class="ic">💵</div><div class="tx"><b>COD 货到付款</b><span>现金或扫码，收到货再付款</span></div><div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--primary);display:grid;place-items:center"><i style="width:8px;height:8px;border-radius:50%;background:var(--primary)"></i></div></div>
+      <div class="b-payopt" data-bpay="wallet"><div class="ic">📱</div><div class="tx"><b>本地钱包 OVO / DANA</b><span>即时支付，原路退款</span></div></div>
+      <div class="b-sum">
+        <div class="b-sumrow"><span>商品小计</span><span>${fmtRp(cartTotal())}</span></div>
+        <div class="b-sumrow"><span>优惠</span><span>${couponApplied?'-'+fmtRp(Math.round(cartTotal()*0.1)):'—'}</span></div>
+        <div class="b-sumrow"><span>运费</span><span>${cartTotal()>=200000?'<span style="color:var(--ok)">免邮</span>':'Rp 25.000'}</span></div>
+        <div class="b-sumrow total"><span>应付</span><span>${fmtRp(orderTotal())}</span></div>
+      </div>
+      <button class="b-checkout-btn" data-bsubmit>提交订单</button>`,
+    success:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-success"><div class="ic">✅</div><h2>下单成功！</h2>
+        <p>订单号：<b style="color:var(--primary-deep)">${buyerOrder.no}</b><br>应付金额：<b>${fmtRp(buyerOrder.total)}</b>（${buyerOrder.pm==='cod'?'COD 货到付款':'本地钱包'}）</p>
+        ${buyerOrder.pm==='wallet'?'<p style="color:var(--warn)">⏳ 请在 30 分钟内完成支付，超时将自动取消</p>':'<p>📦 商家确认后将尽快发货，可凭订单号+手机号查询物流</p>'}
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn ghost sm" data-bpage="home">继续购物</button><button class="btn pri sm" data-bpage="query">查看订单</button></div>
+      </div>`,
+    query:()=>`
+      <div class="b-status"><span>9:41</span><span style="letter-spacing:2px">●●●</span></div>
+      <div class="b-head"><div class="b-back" data-bback>←</div><div class="b-title">订单查询</div><div style="width:30px"></div></div>
+      <div style="padding:0 14px 10px"><b style="font-size:12px;font-weight:650;display:block;margin-bottom:8px">使用订单号 + 手机号查询</b></div>
+      <div class="b-query-input"><input class="input" id="qNo" placeholder="订单号，如 SC20260803001" style="margin-bottom:8px"></div>
+      <div class="b-query-input"><input class="input" id="qPhone" placeholder="收货手机号" style="margin-bottom:8px"></div>
+      <button class="b-checkout-btn" data-bqsearch>查询订单</button>
+      <div id="qResult"></div>`
+  };
+  scr.innerHTML=R[p]();
+  bindBuyer();
+}
+function cartTotal(){return S.cart.reduce((a,c)=>{const p=PRODUCTS.find(x=>x.id===c.id);return a+(p?p.price*c.qty:0)},0)}
+function orderTotal(){let t=cartTotal();if(couponApplied)t=Math.round(t*0.9);if(cartTotal()<200000)t+=25000;return t}
+function bindBuyer(){
+  $('#buyerTab').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;S.buyerPage=t.dataset.bpage;if(t.dataset.bpage==='home'){S.buyerPage='home'}renderBuyer()});
+  $$('.b-prod[data-bdetail]').forEach(el=>el.addEventListener('click',()=>{buyerProd=PRODUCTS.find(p=>p.id==+el.dataset.bdetail);buyerSpec=buyerProd.specs[0];S.buyerPage='detail';renderBuyer()}));
+  $$('[data-badd]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();addCart(+b.dataset.badd);}));
+  $$('[data-baddcart]').forEach(b=>b.addEventListener('click',()=>{addCart(+b.dataset.baddcart);toast('已加入购物车');S.buyerPage='cart';renderBuyer()}));
+  $$('[data-bbuynow]').forEach(b=>b.addEventListener('click',()=>{addCart(+b.dataset.bbuynow);S.buyerPage='checkout';renderBuyer()}));
+  $$('[data-bspec]').forEach(b=>b.addEventListener('click',()=>{buyerSpec=b.dataset.bspec;$$('[data-bspec]').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  $$('[data-bback]').forEach(b=>b.addEventListener('click',()=>{S.buyerPage=(S.buyerPage==='detail'?'home':S.buyerPage==='checkout'?'cart':'home');renderBuyer()}));
+  $$('[data-bqty]').forEach(b=>b.addEventListener('click',()=>{const c=S.cart.find(x=>x.id==+b.dataset.bid);if(c){c.qty=Math.max(1,c.qty+ (+b.dataset.bqty));renderBuyer()}}));
+  $$('[data-bdel]').forEach(b=>b.addEventListener('click',()=>{S.cart=S.cart.filter(x=>x.id!=+b.dataset.bdel);toast('已删除');renderBuyer()}));
+  $$('[data-bcheckout]').forEach(b=>b.addEventListener('click',()=>{S.buyerPage='checkout';renderBuyer()}));
+  $$('[data-bpage]').forEach(b=>b.addEventListener('click',()=>{S.buyerPage=b.dataset.bpage;renderBuyer()}));
+  const langBtn=$('#langBtn');
+  if(langBtn)langBtn.addEventListener('click',()=>{
+    const langs=['ID','EN','TH','VI','PH'];const idx=langs.indexOf(S.buyerLang);
+    S.buyerLang=langs[(idx+1)%langs.length];
+    toast('语言已切换：'+S.buyerLang+(S.buyerLang!=='ID'?'（演示）':''));
+    renderBuyer();
+  });
+  $$('[data-bcat]').forEach(b=>b.addEventListener('click',()=>{S.buyerPage='list';renderBuyer()}));
+  $$('[data-bpay]').forEach(b=>b.addEventListener('click',()=>{payMethod=b.dataset.bpay;$$('[data-bpay]').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  const couponRow=$('#couponRow');
+  if(couponRow)couponRow.addEventListener('click',()=>{
+    if(couponApplied){couponApplied=false;toast('已取消优惠券');renderBuyer();return}
+    openModal(`
+      <h3>使用优惠券</h3>
+      <div class="field"><label class="form-label">优惠码</label><input class="input" id="couponInput" placeholder="WELCOME10" value="WELCOME10"></div>
+      <div style="font-size:11.5px;color:var(--ink-2);line-height:1.6">🎟️ <b style="color:var(--ink)">WELCOME10</b>：满 ${fmtRp(100000)} 减 10%<br>有效期至 2026-09-30</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="applyCoupon()">使用</button></div>`);
+  });
+  $$('[data-bsubmit]').forEach(b=>b.addEventListener('click',()=>{
+    if(S.cart.length===0){toast('购物车为空');return}
+    buyerOrder={no:'SC'+new Date().toISOString().slice(0,10).replace(/-/g,'')+Math.floor(100+Math.random()*900),total:orderTotal(),pm:payMethod};
+    S.cart=[];couponApplied=false;S.buyerPage='success';renderBuyer();
+  }));
+  $$('[data-bqsearch]').forEach(b=>b.addEventListener('click',()=>{
+    const no=$('#qNo').value.trim(), ph=$('#qPhone').value.trim();
+    const found=S.orders.find(o=>o.no===no&&ph.length>0);
+    const qr=$('#qResult');
+    if(no&&ph&&found){qr.innerHTML=`<div style="margin:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:9px"><b style="font-size:12.5px;font-weight:650">${found.no}</b>${statusPill(found.ps)}</div>
+      <div style="font-size:11.5px;color:var(--ink-2);line-height:1.8">${found.items}<br>${found.buyer} · ${found.addr}<br><b style="color:var(--ink)">${found.amt}</b></div>
+      <div style="margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;font-size:10.5px;color:var(--ink-3)">${found.timeline.join(' → ')}</div>
+    </div>`;toast('查询成功');}
+    else{qr.innerHTML=`<div style="margin:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius-md);padding:16px;text-align:center;font-size:11.5px;color:var(--ink-3)">未找到匹配订单<br><span style="font-size:10px">请检查订单号与手机号（不泄露订单信息）</span></div>`;toast('未查询到订单');}
+  }));
+}
+function addCart(id){
+  const ex=S.cart.find(c=>c.id===id);
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(p&&p.stock===0){toast('该商品暂时缺货');return}
+  if(ex){ex.qty++}else{S.cart.push({id,qty:1})}
+  toast('已加入购物车');
+}
+
+/* ====== OPS ====== */
+let opsPage='overview', tenantFilter='all';
+function renderOps(){
+  const p=opsPage, m=$('#opsMain');
+  $$('.nav-item[data-ops]').forEach(n=>n.classList.toggle('on',n.dataset.ops===p));
+  $('#riskBadge').textContent=S.tenants.filter(t=>t.risk==='high'||t.risk==='med').length;
+  const R={
+    overview:()=>`
+      <header class="topbar"><div class="greet"><h1>平台数据总览</h1><p>覆盖全部 ${S.tenants.length*200+284} 家注册店铺 · 更新于 10 分钟前</p></div>
+      <div class="top-actions"><div class="search">🔍 搜索店铺、商家…</div><div class="icon-btn dot">🔔</div><div class="avatar">运</div></div></header>
+      <section class="metrics" style="grid-template-columns:repeat(5,1fr)">
+        <div class="metric" style="--mbar:var(--primary)"><div class="k">注册商家</div><div class="v">1,284</div><div class="d up">▲ 46 本周</div></div>
+        <div class="metric" style="--mbar:var(--accent)"><div class="k">付费转化率</div><div class="v">17.2%</div><div class="d up">▲ 1.4%</div></div>
+        <div class="metric" style="--mbar:var(--ok)"><div class="k">活跃店铺</div><div class="v">892</div><div class="d up">▲ 目标 111%</div></div>
+        <div class="metric" style="--mbar:var(--gold)"><div class="k">平台 GMV</div><div class="v">$2.4M</div><div class="d up">▲ 目标 80%</div></div>
+        <div class="metric" style="--mbar:var(--danger)"><div class="k">COD 拒收率</div><div class="v">8.6%</div><div class="d down">⚠ 高于警戒</div></div>
+      </section>
+      <section class="risk-banner"><div class="ri">⚠</div><div class="rb"><b>${S.tenants.filter(t=>t.risk==='high'||t.risk==='med').length} 家店铺触发风控预警</b><span>1 家疑似欺诈 · 2 家 COD 拒收率异常，请及时复核</span></div><button class="btn" data-goto-risk>前往风控中心 →</button></section>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>租户列表</h3><span class="link" data-goto-tenants>管理全部 →</span></div>
+          <table><thead><tr><th>店铺</th><th>套餐</th><th>订阅</th><th>GMV(30d)</th><th>风控</th><th>操作</th></tr></thead>
+          <tbody>${S.tenants.map((t,i)=>`<tr><td><div class="cell-store"><b>${t.name}</b><small>${t.sub} · ${t.country}</small></div></td><td>${t.plan}</td><td>${t.subs==='active'?'<span class="pill ok">已付费</span>':t.subs==='trialing'?'<span class="pill warn">试用中</span>':'<span class="pill gray">已过期</span>'}</td><td style="font-weight:700">${t.gmv}</td><td>${riskPill(t.risk)}</td><td><span class="op-btn" data-vten="${i}">查看</span><span class="op-btn danger" data-dis="${i}">禁用</span></td></tr>`).join('')}</tbody></table>
+        </div>
+        <div>
+          <div class="panel" style="margin-bottom:13px"><h4 style="font-family:var(--font-disp);font-size:13px;font-weight:700;margin-bottom:10px">📦 套餐分布</h4>
+            <div class="switch-row" style="border:none;padding:7px 0"><b>Starter</b><span>$9/月</span><span class="cnt" style="font-family:var(--font-disp);font-weight:720">612</span></div>
+            <div class="switch-row" style="border:none;padding:7px 0"><b>Pro</b><span>$19/月</span><span class="cnt" style="font-family:var(--font-disp);font-weight:720">268</span></div>
+            <div class="switch-row" style="border:none;padding:7px 0"><b>试用中</b><span>14 天免费</span><span class="cnt" style="font-family:var(--font-disp);font-weight:720">404</span></div>
+          </div>
+          <div class="panel"><h4 style="font-family:var(--font-disp);font-size:13px;font-weight:700;margin-bottom:10px">📈 付费转化漏斗</h4>
+            <div class="donut"><div class="donut-ring"><i>62%</i></div><div class="lg">
+              <div><b>试用→付费</b> 62%</div><div class="bar"><i style="width:62%"></i></div>
+              <div style="margin-top:6px"><b>付费月留存</b> 85%</div><div class="bar"><i style="width:85%"></i></div>
+              <div style="margin-top:6px"><b>LTV:CAC</b> 3.4:1</div><div class="bar"><i style="width:90%"></i></div>
+            </div></div>
+          </div>
+        </div>
+      </section>`,
+    tenants:()=>`
+      <header class="topbar"><div class="greet"><h1>租户管理</h1><p>多租户数据隔离 · 支持搜索、筛选、禁用与审计</p></div>
+      <div class="top-actions"><div class="search">🔍 搜索店铺…</div><button class="btn ghost sm">导出</button></div></header>
+      <div class="panel">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px">
+          ${['all','active','trialing','expired','risk'].map(f=>`<span class="filter-chip ${tenantFilter===f?'on':''}" data-tfilter="${f}" style="font-size:11px">${f==='all'?'全部':f==='active'?'已付费':f==='trialing'?'试用中':f==='expired'?'已过期':'风控'}</span>`).join('')}
+        </div>
+        <table><thead><tr><th>店铺</th><th>套餐</th><th>订阅状态</th><th>GMV(30d)</th><th>风控</th><th>操作</th></tr></thead>
+        <tbody>
+          ${S.tenants.filter(t=>tenantFilter==='all'||(tenantFilter==='risk'&&t.risk!=='none')||t.subs===tenantFilter).map((t,i)=>`<tr><td><div class="cell-store"><b>${t.name}</b><small>${t.sub} · ${t.country}</small></div></td><td>${t.plan}</td><td>${t.subs==='active'?'<span class="pill ok">已付费</span>':t.subs==='trialing'?'<span class="pill warn">试用中</span>':'<span class="pill gray">已过期</span>'}</td><td style="font-weight:700">${t.gmv}</td><td>${riskPill(t.risk)}</td><td><span class="op-btn" data-vten="${S.tenants.indexOf(t)}">查看</span><span class="op-btn danger" data-dis="${S.tenants.indexOf(t)}">禁用</span></td></tr>`).join('')}
+        </tbody></table>
+      </div>`,
+    subscriptions:()=>`
+      <header class="topbar"><div class="greet"><h1>订阅管理</h1><p>订阅状态 · 续费/升降级 · 支付记录</p></div></header>
+      <div class="panel">
+        <table><thead><tr><th>店铺</th><th>套餐</th><th>状态</th><th>下次扣费</th><th>操作</th></tr></thead>
+        <tbody>
+          ${S.tenants.map((t,i)=>`<tr><td><div class="cell-store"><b>${t.name}</b><small>${t.sub}</small></div></td><td>${t.plan}</td><td>${t.subs==='active'?'<span class="pill ok">正常</span>':t.subs==='trialing'?'<span class="pill warn">试用</span>':'<span class="pill gray">已过期</span>'}</td><td>${t.subs==='active'?'2026-09-01':'—'}</td><td><span class="op-btn">查看</span><span class="op-btn" data-adjustsub="${i}">调整</span></td></tr>`).join('')}
+        </tbody></table>
+      </div>`,
+    plans:()=>`
+      <header class="topbar"><div class="greet"><h1>套餐管理</h1><p>定义套餐、配额与功能开关</p></div>
+      <div class="top-actions"><button class="btn pri sm" data-newplan>＋ 新建套餐</button></div></header>
+      <section class="cols">
+        <div class="panel"><div class="panel-head"><h3>Starter</h3><span class="pill ok">在售</span></div>
+          <div style="font-family:var(--font-disp);font-size:24px;font-weight:780">$9<span style="font-size:11px;color:var(--ink-3);font-weight:500">/月</span></div>
+          <div style="font-size:11.5px;color:var(--ink-2);line-height:2;margin:9px 0">商品上限 100 · 存储 2GB · 员工 1<br>COD + 钱包 · 优惠券 · 导出</div>
+          <button class="btn ghost sm" data-editplan>编辑</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Pro</h3><span class="pill ok">在售</span></div>
+          <div style="font-family:var(--font-disp);font-size:24px;font-weight:780">$19<span style="font-size:11px;color:var(--ink-3);font-weight:500">/月</span></div>
+          <div style="font-size:11.5px;color:var(--ink-2);line-height:2;margin:9px 0">商品上限 500 · 存储 10GB · 员工 5<br>全部功能 · 高级报表 · 优先客服</div>
+          <button class="btn ghost sm" data-editplan>编辑</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>旧版 Basic</h3><span class="pill gray">已停售</span></div>
+          <div style="font-family:var(--font-disp);font-size:24px;font-weight:780;color:var(--ink-3)">$5</div>
+          <div style="font-size:11.5px;color:var(--ink-2);line-height:2;margin:9px 0">已被 Starter 替代，存量订阅保留</div>
+          <button class="btn ghost sm" style="color:var(--danger)">删除</button>
+        </div>
+      </section>`,
+    risk:()=>`
+      <header class="topbar"><div class="greet"><h1>风控中心</h1><p>异常站点标记 · 黑名单 · COD 拒收率监控</p></div></header>
+      <section class="risk-banner"><div class="ri">⚠</div><div class="rb"><b>3 个待处理风控事件</b><span>处置后需复核解除标记</span></div><button class="btn" data-goto-risk>刷新</button></section>
+      <div class="panel">
+        <table><thead><tr><th>店铺</th><th>风险类型</th><th>等级</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          ${[['曼谷潮玩屋','COD 拒收率 34%','med','待处理'],['胡志明服饰店','疑似刷单','high','待处理'],['泗水数码','批量异常注册','med','已复核']].map((r,i)=>`<tr><td><div class="cell-store"><b>${r[0]}</b></div></td><td style="font-size:11.5px">${r[1]}</td><td>${r[2]==='high'?'<span class="pill danger">高</span>':'<span class="pill warn">中</span>'}</td><td>${r[3]==='待处理'?'<span class="pill warn">待处理</span>':'<span class="pill ok">已复核</span>'}</td><td><span class="op-btn" data-riskview="${i}">查看</span><span class="op-btn danger" data-riskmark>${r[3]==='待处理'?'处置':'复核'}</span></td></tr>`).join('')}
+        </tbody></table>
+      </div>`,
+    events:()=>`
+      <header class="topbar"><div class="greet"><h1>埋点与报表</h1><p>核心事件漏斗与转化路径</p></div></header>
+      <div class="panel">
+        <table><thead><tr><th>事件</th><th>触发时机</th><th>次数(7d)</th><th>转化</th></tr></thead>
+        <tbody>
+          ${[['register_success','商家注册成功','1,284','100%'],['store_create_complete','开店向导完成','968','75%'],['product_publish','商品发布','3,420','—'],['checkout_start','进入结算页','4,210','—'],['order_submit','订单提交','3,150','75%'],['payment_success','支付成功','2,890','92%']].map(r=>`<tr><td style="font-family:var(--font-disp);font-weight:650">${r[0]}</td><td style="font-size:11px;color:var(--ink-2)">${r[1]}</td><td style="font-weight:700">${r[2]}</td><td><span class="pill ok">${r[3]}</span></td></tr>`).join('')}
+        </tbody></table>
+      </div>`
+  };
+  m.innerHTML=R[p]();
+  bindOps();
+}
+function bindOps(){
+  $$('.nav-item[data-ops]').forEach(n=>n.addEventListener('click',()=>{opsPage=n.dataset.ops;renderOps()}));
+  $$('[data-goto-risk]').forEach(el=>el.addEventListener('click',()=>{opsPage='risk';renderOps()}));
+  $$('[data-goto-tenants]').forEach(el=>el.addEventListener('click',()=>{opsPage='tenants';renderOps()}));
+  $$('[data-tfilter]').forEach(f=>f.addEventListener('click',()=>{tenantFilter=f.dataset.tfilter;$$('[data-tfilter]').forEach(x=>x.classList.remove('on'));f.classList.add('on');renderOps()}));
+  $$('[data-vten]').forEach(b=>b.addEventListener('click',()=>{const t=S.tenants[+b.dataset.vten];openModal(`
+    <h3>租户详情 · ${t.name}</h3>
+    <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--ink-2)">
+      <div style="display:flex;justify-content:space-between"><span>子域名</span><b style="color:var(--ink)">${t.sub}.seacart.com</b></div>
+      <div style="display:flex;justify-content:space-between"><span>国家</span><b style="color:var(--ink)">${t.country}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>套餐</span><b style="color:var(--ink)">${t.plan}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>30 天 GMV</span><b style="color:var(--ink)">${t.gmv}</b></div>
+      <div style="display:flex;justify-content:space-between"><span>风控等级</span>${riskPill(t.risk)}</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">关闭</button></div>`)}));
+  $$('[data-dis]').forEach(b=>b.addEventListener('click',()=>{const t=S.tenants[+b.dataset.dis];openModal(`
+    <h3>禁用租户 · ${t.name}</h3>
+    <div class="field"><label class="form-label">禁用原因（必填）</label><input class="input" placeholder="如：COD 拒收率超标 / 违规内容"></div>
+    <div style="font-size:11.5px;color:var(--ink-3);line-height:1.6">禁用后前台转只读提示页，保留全部数据支持审计导出；此操作将记录操作人。</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn danger" onclick="closeModal();toast('已禁用租户：'+'${t.name}')">确认禁用</button></div>`)}));
+  $$('[data-adjustsub]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>手动调整订阅</h3>
+    <p style="font-size:12.5px;color:var(--ink-2);line-height:1.7">可延长试用、切换套餐或标记续费失败。所有手动调整都会写入审计日志。</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('订阅已调整（已记录审计）')">确认调整</button></div>`)));
+  $$('[data-newplan]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>新建套餐</h3>
+    <div class="field"><label class="form-label">套餐名称</label><input class="input" placeholder="如：Enterprise"></div>
+    <div class="form-grid">
+      <div class="field"><label class="form-label">月付价格</label><input class="input" placeholder="$29"></div>
+      <div class="field"><label class="form-label">年付价格</label><input class="input" placeholder="$290"></div>
+    </div>
+    <div class="field"><label class="form-label">配额</label><input class="input" value="商品 1000 · 存储 50GB · 员工 20"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('套餐已创建')">保存</button></div>`)));
+  $$('[data-editplan]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>编辑套餐</h3>
+    <div class="field"><label class="form-label">套餐名称</label><input class="input" value="Pro"></div>
+    <div class="form-grid"><div class="field"><label class="form-label">月付价格</label><input class="input" value="$19"></div><div class="field"><label class="form-label">年付价格</label><input class="input" value="$190"></div></div>
+    <div class="switch-row"><div><b>在售状态</b><span>停售后存量订阅保留</span></div><div class="tgl on"></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn pri" onclick="closeModal();toast('套餐已更新')">保存</button></div>`)));
+  $$('[data-riskview]').forEach(b=>b.addEventListener('click',()=>openModal(`
+    <h3>风控事件详情</h3>
+    <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--ink-2)">
+      <div style="display:flex;justify-content:space-between"><span>风险类型</span><b style="color:var(--ink)">COD 拒收率异常</b></div>
+      <div style="display:flex;justify-content:space-between"><span>当前拒收率</span><b style="color:var(--danger)">34%</b></div>
+      <div style="display:flex;justify-content:space-between"><span>警戒线</span><b style="color:var(--ink)">8%</b></div>
+      <div style="display:flex;justify-content:space-between"><span>近 30 天 COD 订单</span><b style="color:var(--ink)">87 笔 / 拒收 30 笔</b></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">关闭</button><button class="btn danger" onclick="closeModal();toast('已标记处置，等待复核')">标记处置</button></div>`)));
+  $$('[data-riskmark]').forEach(b=>b.addEventListener('click',()=>{toast('风控事件已处置（写入审计日志）')}));
+}
+
+/* ====== global coupon ====== */
+function applyCoupon(){
+  const input=$('#couponInput');
+  if(input&&input.value.trim()==='WELCOME10'){
+    if(cartTotal()<100000){toast('未满足最低金额 Rp 100.000');closeModal();return}
+    couponApplied=true;closeModal();toast('🎟️ 优惠券已应用：9 折');renderBuyer();
+  }else{toast('优惠码无效或已过期');closeModal()}
+}
+
+/* ====== Init ====== */
+renderAdmin();
+renderBuyer();
+renderOps();
+
+</script>
